@@ -3,3 +3,6 @@ pytest
 python-dotenv
 ruff
 -e .
+nltk
+numpy
+pandas
