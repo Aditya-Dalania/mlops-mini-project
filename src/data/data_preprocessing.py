@@ -39,13 +39,11 @@ def removing_numbers(text):
 
 def lower_case(text):
     """Convert text to lower case."""
-    text = text.split()
-    text = [word.lower() for word in text]
-    return " ".join(text)
+    return text.lower()
 
 def removing_punctuations(text):
     """Remove punctuations from the text."""
-    text = re.sub('[%s]' % re.escape(string.punctuation), ' ', text)
+    text = re.sub(r'[%s]' % re.escape(string.punctuation), ' ', text)
     text = text.replace('؛', "")
     text = re.sub('\s+', ' ', text).strip()
     return text
@@ -107,4 +105,4 @@ def main():
 
 if __name__ == '__main__':
     main()
-    
+
