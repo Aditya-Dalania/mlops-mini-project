@@ -59,9 +59,9 @@ def apply_bow(train_data: pd.DataFrame, test_data: pd.DataFrame, max_features: i
 
         test_df = pd.DataFrame(X_test_bow.toarray())
         test_df['label'] = y_test
-
-       with open('models/vectorizer.pkl', 'wb') as file:
-        pickle.dump(vectorizer, file)
+        
+        with open('models/vectorizer.pkl', 'wb') as file:
+            pickle.dump(vectorizer, file)
 
 
         logger.debug('Bag of Words applied and data transformed')
