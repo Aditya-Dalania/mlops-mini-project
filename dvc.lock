@@ -26,8 +26,8 @@ stages:
       nfiles: 2
     - path: src/data/data_preprocessing.py
       hash: md5
-      md5: b97febb35e311d9a775be244fc3522ca
-      size: 3589
+      md5: af081a63d585f5195bb59eb3fc59e362
+      size: 3637
     outs:
     - path: data/interim
       hash: md5
