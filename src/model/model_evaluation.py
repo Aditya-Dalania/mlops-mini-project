@@ -10,6 +10,8 @@ import mlflow
 import mlflow.sklearn
 import dagshub
 import os
+from pathlib import Path
+from typing import Any
 from src.logger import get_logger
 from dotenv import load_dotenv
 
@@ -33,10 +35,10 @@ repo_name = "mlops-mini-project"
 mlflow.set_tracking_uri(f'{dagshub_url}/{repo_owner}/{repo_name}.mlflow')
 
 
-def load_model(file_path: str):
+def load_model(file_path: str) -> Any:
     """Load the trained model from a file."""
     try:
-        with open(file_path, 'rb') as file:
+        with Path(file_path).open('rb') as file:
             model = pickle.load(file)
         logger.debug('Model loaded from %s', file_path)
         return model
@@ -86,7 +88,7 @@ def evaluate_model(clf, X_test: np.ndarray, y_test: np.ndarray) -> dict:
 def save_metrics(metrics: dict, file_path: str) -> None:
     """Save the evaluation metrics to a JSON file."""
     try:
-        with open(file_path, 'w') as file:
+        with Path(file_path).open('w') as file:
             json.dump(metrics, file, indent=4)
         logger.debug('Metrics saved to %s', file_path)
     except Exception as e:
@@ -97,7 +99,7 @@ def save_model_info(run_id: str, model_path: str, file_path: str) -> None:
     """Save the model run ID and path to a JSON file."""
     try:
         model_info = {'run_id': run_id, 'model_path': model_path}
-        with open(file_path, 'w') as file:
+        with Path(file_path).open('w') as file:
             json.dump(model_info, file, indent=4)
         logger.debug('Model info saved to %s', file_path)
     except Exception as e:
