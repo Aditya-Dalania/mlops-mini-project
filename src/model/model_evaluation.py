@@ -20,7 +20,7 @@ logger = get_logger(os.path.basename(__file__))
 load_dotenv()  # Loads variables from .env into os.environ
 dagshub_token = os.getenv("DAGSHUB_PAT")
 if not dagshub_token:
-    raise EnvironmentError("DAGSHUB_PAT environment variable is not set")
+    raise RuntimeError("DAGSHUB_PAT environment variable is not set. Please set it in your .env file.")
 
 os.environ["MLFLOW_TRACKING_USERNAME"] = dagshub_token
 os.environ["MLFLOW_TRACKING_PASSWORD"] = dagshub_token
