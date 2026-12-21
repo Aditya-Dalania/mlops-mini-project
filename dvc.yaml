@@ -5,6 +5,7 @@ stages:
     cmd: python -m src.data.data_ingestion
     deps:
     - src/data/data_ingestion.py
+    - params.yaml
     params:
     - data_ingestion.test_size
     outs:
@@ -23,6 +24,7 @@ stages:
     deps:
     - data/interim
     - src/features/feature_engineering.py
+    - params.yaml
     params:
     - feature_engineering.max_features
     outs:
