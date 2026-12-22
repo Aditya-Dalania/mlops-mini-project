@@ -7,6 +7,7 @@ import mlflow
 from pathlib import Path
 from dotenv import load_dotenv
 from mlflow.tracking import MlflowClient
+import dagshub
 
 from src.logger import get_logger
 
@@ -16,21 +17,25 @@ logger = get_logger(os.path.basename(__file__))
 load_dotenv()
 
 # Configure DagsHub credentials
+
+# Get DagsHub token
 dagshub_token = os.getenv("DAGSHUB_PAT")
 
+# Validate token
 if not dagshub_token:
-    raise EnvironmentError("DAGSHUB_PAT environment variable is not set")
+    raise RuntimeError(
+        "DAGSHUB_PAT is not set. "
+        "Please configure it in your .env file."
+    )
 
-os.environ["MLFLOW_TRACKING_USERNAME"] = dagshub_token
-os.environ["MLFLOW_TRACKING_PASSWORD"] = dagshub_token
+# Configure DagsHub authentication
+os.environ["DAGSHUB_USER_TOKEN"] = dagshub_token
 
-# Configure MLflow tracking URI
-dagshub_url = "https://dagshub.com"
-repo_owner = "Aditya-Dalania"
-repo_name = "mlops-mini-project"
-
-mlflow.set_tracking_uri(
-    f"{dagshub_url}/{repo_owner}/{repo_name}.mlflow"
+# Initialize DagsHub and MLflow tracking
+dagshub.init(
+    repo_owner="Aditya-Dalania",
+    repo_name="mlops-mini-project",
+    mlflow=True
 )
 
 

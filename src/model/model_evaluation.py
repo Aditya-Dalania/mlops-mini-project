@@ -5,7 +5,6 @@ import pandas as pd
 import pickle
 import json
 from sklearn.metrics import accuracy_score, precision_score, recall_score, roc_auc_score
-import logging
 import mlflow
 import mlflow.sklearn
 import dagshub
@@ -18,21 +17,28 @@ from dotenv import load_dotenv
 
 logger = get_logger(os.path.basename(__file__))
 
-# Set up DagsHub credentials for MLflow tracking
-load_dotenv()  # Loads variables from .env into os.environ
+# Load environment variables
+load_dotenv()
+
+# Get DagsHub token
 dagshub_token = os.getenv("DAGSHUB_PAT")
+
+# Validate token
 if not dagshub_token:
-    raise RuntimeError("DAGSHUB_PAT environment variable is not set. Please set it in your .env file.")
+    raise RuntimeError(
+        "DAGSHUB_PAT is not set. "
+        "Please configure it in your .env file."
+    )
 
-os.environ["MLFLOW_TRACKING_USERNAME"] = dagshub_token
-os.environ["MLFLOW_TRACKING_PASSWORD"] = dagshub_token
+# Configure DagsHub authentication
+os.environ["DAGSHUB_USER_TOKEN"] = dagshub_token
 
-dagshub_url = "https://dagshub.com"
-repo_owner = "Aditya-Dalania"
-repo_name = "mlops-mini-project"
-
-# Set up MLflow tracking URI
-mlflow.set_tracking_uri(f'{dagshub_url}/{repo_owner}/{repo_name}.mlflow')
+# Initialize DagsHub and MLflow tracking
+dagshub.init(
+    repo_owner="Aditya-Dalania",
+    repo_name="mlops-mini-project",
+    mlflow=True
+)
 
 
 def load_model(file_path: str) -> Any:
