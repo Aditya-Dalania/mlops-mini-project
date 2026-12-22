@@ -5,7 +5,7 @@ stages:
     deps:
     - path: params.yaml
       hash: md5
-      md5: b014c7d5680f54a0fbcad72f1eea4237
+      md5: 7d907a043324c8e840655b215ad1d99e
       size: 97
     - path: src/data/data_ingestion.py
       hash: md5
@@ -48,7 +48,7 @@ stages:
       nfiles: 2
     - path: params.yaml
       hash: md5
-      md5: b014c7d5680f54a0fbcad72f1eea4237
+      md5: 7d907a043324c8e840655b215ad1d99e
       size: 97
     - path: src/features/feature_engineering.py
       hash: md5
@@ -56,24 +56,24 @@ stages:
       size: 3480
     params:
       params.yaml:
-        feature_engineering.max_features: 6000
+        feature_engineering.max_features: 3000
     outs:
     - path: data/processed
       hash: md5
-      md5: 6c6ad3a5beee8d60f189a1fc29e3f094.dir
-      size: 124576916
+      md5: e045547c1f63835681212352f5f12e0e.dir
+      size: 62302916
       nfiles: 2
     - path: models/vectorizer.pkl
       hash: md5
-      md5: 6ff09916c72aab28d828024f48ee8abd
-      size: 169023
+      md5: e761ef8068b747c81c41cb13a745d711
+      size: 82994
   model_building:
     cmd: python -m src.model.model_building
     deps:
     - path: data/processed
       hash: md5
-      md5: 21f7ef5dbbf25c7f45f21e4a59ec690f.dir
-      size: 103818916
+      md5: e045547c1f63835681212352f5f12e0e.dir
+      size: 62302916
       nfiles: 2
     - path: src/model/model_building.py
       hash: md5
@@ -82,25 +82,29 @@ stages:
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: b137110844facffdf157a9ebbd5e3e3e
-      size: 40698
+      md5: 5d5f853ba826f12cd785774f5e22f86d
+      size: 24698
   model_evaluation:
     cmd: python -m src.model.model_evaluation
     deps:
+    - path: data/processed/test_bow.csv
+      hash: md5
+      md5: 6cf70851c00665494c0be979b5424117
+      size: 12470122
     - path: models/model.pkl
       hash: md5
-      md5: b137110844facffdf157a9ebbd5e3e3e
-      size: 40698
+      md5: 5d5f853ba826f12cd785774f5e22f86d
+      size: 24698
     - path: src/model/model_evaluation.py
       hash: md5
-      md5: a6a31b7df02ab88e8290cac60236e9f1
-      size: 5320
+      md5: 3ccb140ffdf621e38a5e0c0b8e5a1682
+      size: 5340
     outs:
     - path: reports/experiment_info.json
       hash: md5
-      md5: c41a6c8f1291d8b0d4ecb5a87febbe94
-      size: 82
+      md5: 0c15ae8d2709e3356bbfa18957fe50b6
+      size: 119
     - path: reports/metrics.json
       hash: md5
-      md5: c5a71b45cdf2e995e60ec16643d80587
-      size: 145
+      md5: 7430c9c7242bb4516c5ef7231f24f8b9
+      size: 144
